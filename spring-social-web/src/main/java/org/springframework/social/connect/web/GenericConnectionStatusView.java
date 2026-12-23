@@ -17,7 +17,6 @@ package org.springframework.social.connect.web;
 
 import static org.springframework.web.util.HtmlUtils.htmlEscape;
 
-import java.io.UnsupportedEncodingException;
 import java.util.List;
 import java.util.Map;
 
@@ -96,10 +95,10 @@ public class GenericConnectionStatusView extends AbstractView {
 				builder.append("<h3>Connect to " + escProviderDisplayName + "</h3>");
 				builder.append("<form action=\"/connect/");
 				
-				try {
-					String escProviderId = UriUtils.encodePath(providerId, "UTF-8");
-					builder.append(escProviderId);
-				} catch (UnsupportedEncodingException e) { /* Default to UTF-8...should be fine.*/ }
+				// Modified by MixedNutz: no try/catch, since UriUtils.encodePath no
+				// longer throws UnsupportedEncodingException (Spring 5)
+				String escProviderId = UriUtils.encodePath(providerId, "UTF-8");
+				builder.append(escProviderId);
 
 				builder.append("\" method=\"POST\">");
 				builder.append("<div class=\"formInfo\">");

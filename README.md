@@ -1,3 +1,29 @@
+# Spring Social — MixedNutz fork
+
+This is MixedNutz's fork of [Spring Social](https://github.com/spring-attic/spring-social),
+which was archived upstream after 1.1.6.RELEASE. MixedNutz uses it for its connections to
+other networks, so this fork keeps it building as MixedNutz's Spring dependencies move on.
+
+* **Branch:** `develop`, started from the `v1.1.6.RELEASE` tag. Upstream's other branches
+  are kept as they were.
+* **Build:** Maven (`pom.xml`), Java 17. Only `spring-social-core` and `spring-social-web`
+  are built. Upstream's Gradle files are kept but not used, and upstream's tests aren't
+  built for now.
+* **Artifacts:** `net.mixednutz.social:spring-social-core` and `spring-social-web`, published
+  to GitHub Packages (`https://maven.pkg.github.com/mixednutz/spring-social`). The Java
+  packages are unchanged (`org.springframework.social`).
+* **Changes from 1.1.6.RELEASE** (each marked "Modified by MixedNutz" in the source):
+  * `ParameterMap`, `TreeMultiValueMap` and `EmptyMultiValueMap`: added the two `addAll`
+    methods that Spring 5's `MultiValueMap` declares.
+  * `GenericConnectionStatusView`: removed a `catch` for an exception Spring 5's
+    `UriUtils.encodePath` no longer throws.
+  * The Thymeleaf 3 dialect (upstream's separate `spring-social-thymeleaf3` module, which
+    upstream also packaged into `spring-social-web`) isn't included.
+
+Spring Social is licensed under the Apache License, Version 2.0 (see `LICENSE` and `NOTICE`).
+
+---
+
 # Spring Social
 
 [Spring Social] is an extension of the [Spring Framework] that helps you connect your applications with Software-as-a-Service (SaaS) providers such as Facebook and Twitter.

@@ -120,6 +120,24 @@ public class ParameterMap implements MultiValueMap<String, String> {
 		values.add(value);
 	}
 
+	// Modified by MixedNutz: addAll methods added, since MultiValueMap declares
+	// them (abstract) from Spring 5.
+
+	public void addAll(String key, List<? extends String> values) {
+		List<String> current = parameters.get(key);
+		if (current == null) {
+			current = new LinkedList<String>();
+			this.parameters.put(key, current);
+		}
+		current.addAll(values);
+	}
+
+	public void addAll(MultiValueMap<String, String> values) {
+		for (Entry<String, List<String>> entry : values.entrySet()) {
+			addAll(entry.getKey(), entry.getValue());
+		}
+	}
+
 	public void set(String key, String value) {
 		List<String> values = new LinkedList<String>();
 		values.add(value);

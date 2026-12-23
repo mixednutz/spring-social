@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<!--
+		MixedNutz's fork of Spring Social 1.1.6.RELEASE (spring-attic/spring-social,
+		archived), built with Maven. Only spring-social-core and spring-social-web
+		are built; their source is unchanged from the v1.1.6.RELEASE tag. The
+		Gradle build files are upstream's and aren't used.
+	 -->
+	<groupId>net.mixednutz.social</groupId>
+	<artifactId>spring-social-parent</artifactId>
+	<version>1.1.6.1-SNAPSHOT</version>
+	<packaging>pom</packaging>
+
+	<name>Spring Social (MixedNutz fork)</name>
+	<description>Fork of Spring Social 1.1.6.RELEASE, kept building for MixedNutz</description>
+	<url>https://github.com/mixednutz/spring-social</url>
+
+	<!-- Using Spring Boot Starter to keep dependencies synchronized across projects -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>2.6.14</version>
+		<relativePath /> <!-- lookup parent from repository -->
+	</parent>
+
+	<licenses>
+		<license>
+			<name>Apache License, Version 2.0</name>
+			<url>https://www.apache.org/licenses/LICENSE-2.0</url>
+		</license>
+	</licenses>
+
+	<modules>
+		<module>spring-social-core</module>
+		<module>spring-social-web</module>
+	</modules>
+
+	<scm>
+		<connection>scm:git:ssh://git@github.com/mixednutz/spring-social.git</connection>
+		<developerConnection>scm:git:ssh://git@github.com/mixednutz/spring-social.git</developerConnection>
+		<url>https://github.com/mixednutz/spring-social</url>
+		<tag>HEAD</tag>
+	</scm>
+
+	<!-- Deploy JARs to GitHub -->
+	<distributionManagement>
+		<repository>
+			<id>github</id>
+			<name>GitHub MixedNutz Apache Maven Packages</name>
+			<url>https://maven.pkg.github.com/mixednutz/spring-social</url>
+		</repository>
+	</distributionManagement>
+
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<java.version>17</java.version>
+		<!-- Upstream's tests need old test libraries; not built for now -->
+		<maven.test.skip>true</maven.test.skip>
+		<!-- Versions Spring Boot doesn't manage, as in upstream's gradle.properties -->
+		<javax-inject.version>1</javax-inject.version>
+		<jsp-api.version>2.2.1</jsp-api.version>
+		<thymeleaf2.version>2.1.5.RELEASE</thymeleaf2.version>
+	</properties>
+
+	<build>
+		<!-- Upstream's LICENSE and NOTICE go in every jar -->
+		<resources>
+			<resource>
+				<directory>src/main/resources</directory>
+			</resource>
+			<resource>
+				<directory>${project.basedir}/..</directory>
+				<targetPath>META-INF</targetPath>
+				<includes>
+					<include>LICENSE</include>
+					<include>NOTICE</include>
+				</includes>
+			</resource>
+		</resources>
+		<plugins>
+			<!-- Maven Release Plugin -->
+			<plugin>
+				<artifactId>maven-release-plugin</artifactId>
+				<version>2.4.2</version>
+				<configuration>
+					<autoVersionSubmodules>true</autoVersionSubmodules>
+				</configuration>
+				<dependencies>
+					<dependency>
+						<groupId>org.apache.maven.scm</groupId>
+						<artifactId>maven-scm-provider-gitexe</artifactId>
+						<version>1.8.1</version>
+					</dependency>
+				</dependencies>
+			</plugin>
+		</plugins>
+	</build>
+</project>

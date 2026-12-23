@@ -45,6 +45,17 @@ class EmptyMultiValueMap<K, V> implements MultiValueMap<K, V> {
 		return null;
 	}
 
+	// Modified by MixedNutz: addAll methods added, since MultiValueMap declares
+	// them (abstract) from Spring 5.
+
+	public void addAll(K key, List<? extends V> values) {
+		throw new UnsupportedOperationException("This empty MultiValueMap is not modifiable");
+	}
+
+	public void addAll(MultiValueMap<K, V> values) {
+		throw new UnsupportedOperationException("This empty MultiValueMap is not modifiable");
+	}
+
 	public void set(K key, V value) {
 		throw new UnsupportedOperationException("This empty MultiValueMap is not modifiable");
 	}

@@ -56,6 +56,24 @@ class TreeMultiValueMap<K, V> implements MultiValueMap<K, V>, Serializable {
 		return (values != null ? values.get(0) : null);
 	}
 
+	// Modified by MixedNutz: addAll methods added, since MultiValueMap declares
+	// them (abstract) from Spring 5.
+
+	public void addAll(K key, List<? extends V> values) {
+		List<V> current = this.targetMap.get(key);
+		if (current == null) {
+			current = new LinkedList<V>();
+			this.targetMap.put(key, current);
+		}
+		current.addAll(values);
+	}
+
+	public void addAll(MultiValueMap<K, V> values) {
+		for (Entry<K, List<V>> entry : values.entrySet()) {
+			addAll(entry.getKey(), entry.getValue());
+		}
+	}
+
 	public void set(K key, V value) {
 		List<V> values = new LinkedList<V>();
 		values.add(value);
