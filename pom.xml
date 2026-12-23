@@ -9,7 +9,7 @@
 	 -->
 	<groupId>net.mixednutz.social</groupId>
 	<artifactId>spring-social-parent</artifactId>
-	<version>1.1.6.1</version>
+	<version>1.1.6.2-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
 	<name>Spring Social (MixedNutz fork)</name>
@@ -40,7 +40,7 @@
 		<connection>scm:git:ssh://git@github.com/mixednutz/spring-social.git</connection>
 		<developerConnection>scm:git:ssh://git@github.com/mixednutz/spring-social.git</developerConnection>
 		<url>https://github.com/mixednutz/spring-social</url>
-		<tag>spring-social-parent-1.1.6.1</tag>
+		<tag>HEAD</tag>
 	</scm>
 
 	<!-- Deploy JARs to GitHub -->
