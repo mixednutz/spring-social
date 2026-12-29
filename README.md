@@ -40,6 +40,11 @@ other networks, so this fork keeps it building as MixedNutz's Spring dependencie
       `Object[]` form.
     * The JSP tag library (`spring-social.tld` and its tag classes) and the Thymeleaf 2
       dialect were removed.
+  * Since 2.0.1, two bug fixes taken from upstream's unreleased 2.0.0 milestones:
+    * `OAuth2Connection`: a refresh keeps the current refresh token when the response
+      doesn't include a new one, instead of losing it (`8e1b1ab9`, 2.0.0.M2).
+    * `OAuth2Template`: an empty response from the access token endpoint throws a
+      `RestClientException` instead of a `NullPointerException` (`ba8276b0`, 2.0.0.M1).
 
 Spring Social is licensed under the Apache License, Version 2.0 (see `LICENSE` and `NOTICE`).
 

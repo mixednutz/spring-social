@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+// Modified by MixedNutz: upstream fix from 2.0.0.M2 (8e1b1ab9, "fix loss of refresh token during conn refresh").
 package org.springframework.social.connect.support;
 
 import java.lang.reflect.InvocationHandler;
@@ -126,7 +127,10 @@ public class OAuth2Connection<A> extends AbstractConnection<A> {
 	
 	private void initAccessTokens(String accessToken, String refreshToken, Long expireTime) {
 		this.accessToken = accessToken;
-		this.refreshToken = refreshToken;
+		// keep the current refresh token if a refresh response doesn't include a new one
+		if (refreshToken != null) {
+			this.refreshToken = refreshToken;
+		}
 		this.expireTime = expireTime;		
 	}
 	
