@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+// Modified by MixedNutz: javax.servlet -> jakarta.servlet (Spring 6 / Jakarta EE).
 package org.springframework.social.connect.web;
 
 import static java.util.Arrays.*;
@@ -20,7 +21,7 @@ import static java.util.Arrays.*;
 import java.util.List;
 import java.util.Map.Entry;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;

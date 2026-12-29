@@ -17,26 +17,22 @@ package org.springframework.social.support;
 
 import java.net.InetSocketAddress;
 import java.net.Proxy;
-import java.net.URI;
 import java.security.KeyManagementException;
-import java.security.KeyStore;
 import java.security.KeyStoreException;
 import java.security.NoSuchAlgorithmException;
-import java.security.cert.CertificateException;
-import java.security.cert.X509Certificate;
 import java.util.Properties;
 
 import javax.net.ssl.SSLContext;
 
-import org.apache.http.HttpHost;
-import org.apache.http.client.protocol.HttpClientContext;
-import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
-import org.apache.http.conn.ssl.SSLContexts;
-import org.apache.http.conn.ssl.TrustStrategy;
-import org.apache.http.impl.client.CloseableHttpClient;
-import org.apache.http.impl.client.HttpClients;
-import org.apache.http.protocol.HttpContext;
-import org.springframework.http.HttpMethod;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.HttpClients;
+import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManagerBuilder;
+import org.apache.hc.client5.http.io.HttpClientConnectionManager;
+import org.apache.hc.client5.http.ssl.ClientTlsStrategyBuilder;
+import org.apache.hc.client5.http.ssl.NoopHostnameVerifier;
+import org.apache.hc.core5.http.HttpHost;
+import org.apache.hc.core5.ssl.SSLContexts;
+import org.apache.hc.core5.ssl.TrustStrategy;
 import org.springframework.http.client.BufferingClientHttpRequestFactory;
 import org.springframework.http.client.ClientHttpRequestFactory;
 import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
@@ -44,6 +40,9 @@ import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.util.ClassUtils;
 
 
+// Modified by MixedNutz: Apache HttpClient 5 instead of 4, since Spring 6's
+// HttpComponentsClientHttpRequestFactory only supports 5. The expect-continue
+// override is gone: HttpClient 5 leaves expect-continue off by default.
 /**
  * Chooses a request factory. Picks a HttpComponentsClientRequestFactory factory if Apache HttpComponents HttpClient is in the classpath.
  * If not, falls back to SimpleClientHttpRequestFactory.
@@ -80,7 +79,7 @@ public class ClientHttpRequestFactorySelector {
 		return new BufferingClientHttpRequestFactory(requestFactory);
 	}
 	
-	private static final boolean HTTP_COMPONENTS_AVAILABLE = ClassUtils.isPresent("org.apache.http.client.HttpClient", ClientHttpRequestFactory.class.getClassLoader());
+	private static final boolean HTTP_COMPONENTS_AVAILABLE = ClassUtils.isPresent("org.apache.hc.client5.http.classic.HttpClient", ClientHttpRequestFactory.class.getClassLoader());
 
 	public static class HttpComponentsClientRequestFactoryCreator {
 		
@@ -88,14 +87,7 @@ public class ClientHttpRequestFactorySelector {
 		
 		public static ClientHttpRequestFactory createRequestFactory(String proxyHost, int proxyPort) {
 			
-			HttpComponentsClientHttpRequestFactory requestFactory = new HttpComponentsClientHttpRequestFactory() {
-				@Override
-				protected HttpContext createHttpContext(HttpMethod httpMethod, URI uri) {
-					HttpClientContext context = new HttpClientContext();
-					context.setAttribute("http.protocol.expect-continue", false);
-					return context;
-				}
-			};
+			HttpComponentsClientHttpRequestFactory requestFactory = new HttpComponentsClientHttpRequestFactory();
 			
 			if (proxyHost != null) {
 				HttpHost proxy = new HttpHost(proxyHost, proxyPort);
@@ -114,23 +106,22 @@ public class ClientHttpRequestFactorySelector {
 		}
 
 		private static CloseableHttpClient getAllTrustClient(HttpHost proxy) {
+			HttpClientConnectionManager connectionManager = PoolingHttpClientConnectionManagerBuilder.create()
+					.setTlsSocketStrategy(ClientTlsStrategyBuilder.create()
+							.setSslContext(getSSLContext())
+							.setHostnameVerifier(NoopHostnameVerifier.INSTANCE)
+							.buildClassic())
+					.build();
 			return HttpClients.custom()
 					.setProxy(proxy)
-					.setSslcontext(getSSLContext())
-					.setHostnameVerifier(SSLConnectionSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER)
+					.setConnectionManager(connectionManager)
 					.build();
 		}
 
 		private static SSLContext getSSLContext() {
 			try {
-				KeyStore trustStore = KeyStore.getInstance(KeyStore.getDefaultType());
-				TrustStrategy allTrust = new TrustStrategy() {
-					@Override
-					public boolean isTrusted(X509Certificate[] chain, String authType) throws CertificateException {
-						return true;
-					}
-				};
-				return SSLContexts.custom().useSSL().loadTrustMaterial(trustStore, allTrust).build();
+				TrustStrategy allTrust = (chain, authType) -> true;
+				return SSLContexts.custom().loadTrustMaterial(allTrust).build();
 			} catch (KeyStoreException e) {
 				e.printStackTrace();
 			} catch (KeyManagementException e) {

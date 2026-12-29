@@ -4,12 +4,13 @@
 	<parent>
 		<groupId>net.mixednutz.social</groupId>
 		<artifactId>spring-social-parent</artifactId>
-		<version>1.1.6.2-SNAPSHOT</version>
+		<version>2.0.0-SNAPSHOT</version>
 	</parent>
 	<artifactId>spring-social-web</artifactId>
 	<name>Spring Social Web (MixedNutz fork)</name>
 
-	<!-- Same dependencies as upstream's 1.1.6.RELEASE pom; versions from Spring Boot -->
+	<!-- Upstream's 1.1.6.RELEASE dependencies, moved to Spring 6 / Jakarta EE; versions from Spring Boot.
+	     The JSP taglib and the Thymeleaf 2 dialect were removed. -->
 	<dependencies>
 		<dependency>
 			<groupId>net.mixednutz.social</groupId>
@@ -17,9 +18,9 @@
 			<version>${project.version}</version>
 		</dependency>
 		<dependency>
-			<groupId>javax.inject</groupId>
-			<artifactId>javax.inject</artifactId>
-			<version>${javax-inject.version}</version>
+			<groupId>jakarta.inject</groupId>
+			<artifactId>jakarta.inject-api</artifactId>
+			<version>${jakarta-inject.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.springframework</groupId>
@@ -30,29 +31,9 @@
 			<artifactId>spring-webmvc</artifactId>
 		</dependency>
 		<dependency>
-			<groupId>javax.servlet</groupId>
-			<artifactId>javax.servlet-api</artifactId>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
 			<scope>provided</scope>
-		</dependency>
-		<!-- For the JSP taglib -->
-		<dependency>
-			<groupId>javax.servlet.jsp</groupId>
-			<artifactId>javax.servlet.jsp-api</artifactId>
-			<version>${jsp-api.version}</version>
-			<scope>provided</scope>
-		</dependency>
-		<!-- For the Thymeleaf 2 dialect -->
-		<dependency>
-			<groupId>org.thymeleaf</groupId>
-			<artifactId>thymeleaf</artifactId>
-			<version>${thymeleaf2.version}</version>
-			<optional>true</optional>
-		</dependency>
-		<dependency>
-			<groupId>org.thymeleaf</groupId>
-			<artifactId>thymeleaf-spring4</artifactId>
-			<version>${thymeleaf2.version}</version>
-			<optional>true</optional>
 		</dependency>
 	</dependencies>
 </project>

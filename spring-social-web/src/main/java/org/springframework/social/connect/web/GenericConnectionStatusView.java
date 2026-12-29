@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+// Modified by MixedNutz: javax.servlet -> jakarta.servlet (Spring 6 / Jakarta EE).
 package org.springframework.social.connect.web;
 
 import static org.springframework.web.util.HtmlUtils.htmlEscape;
@@ -20,8 +21,8 @@ import static org.springframework.web.util.HtmlUtils.htmlEscape;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import org.springframework.social.connect.Connection;
 import org.springframework.social.connect.UserProfile;

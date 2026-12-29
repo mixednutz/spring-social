@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+// Modified by MixedNutz: getStatusCode() returns HttpStatusCode (Spring 6); getRawStatusCode() is
+// no longer overridden: it is deprecated, removed in Spring 7, and its default reads getStatusCode().
 package org.springframework.social.support;
 
 import java.io.ByteArrayInputStream;
@@ -20,7 +22,7 @@ import java.io.IOException;
 import java.io.InputStream;
 
 import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.client.ClientHttpResponse;
 import org.springframework.util.StreamUtils;
 
@@ -37,13 +39,8 @@ public class BufferingClientHttpResponse implements ClientHttpResponse {
 
 
 	@Override
-	public HttpStatus getStatusCode() throws IOException {
+	public HttpStatusCode getStatusCode() throws IOException {
 		return this.response.getStatusCode();
-	}
-
-	@Override
-	public int getRawStatusCode() throws IOException {
-		return this.response.getRawStatusCode();
 	}
 
 	@Override

@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+// Modified by MixedNutz: java.util.Base64 instead of Spring Security's codec.Base64, which Spring Security 6 removed.
 package org.springframework.social.oauth1;
 
 import java.io.ByteArrayOutputStream;
@@ -39,7 +40,7 @@ import javax.crypto.spec.SecretKeySpec;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpRequest;
 import org.springframework.http.MediaType;
-import org.springframework.security.crypto.codec.Base64;
+import java.util.Base64;
 import org.springframework.util.Assert;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
@@ -175,7 +176,7 @@ class SigningSupport {
 			mac.init(spec);
 			byte[] text = signatureBaseString.getBytes(UTF8_CHARSET_NAME);
 			byte[] signatureBytes = mac.doFinal(text);
-			signatureBytes = Base64.encode(signatureBytes);
+			signatureBytes = Base64.getEncoder().encode(signatureBytes);
 			String signature = new String(signatureBytes, UTF8_CHARSET_NAME);
 			return signature;
 		} catch (NoSuchAlgorithmException e) {

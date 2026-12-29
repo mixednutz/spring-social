@@ -13,6 +13,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+// Modified by MixedNutz: Assert.notEmpty with a message (Spring 6 removed the one-argument form); same message as before.
 package org.springframework.social.connect.mem;
 
 import java.util.Collections;
@@ -58,7 +59,7 @@ class InMemoryConnectionRepository implements ConnectionRepository {
 	}
 
 	public MultiValueMap<String, Connection<?>> findConnectionsToUsers(MultiValueMap<String, String> providerUserIds) {
-		Assert.notEmpty(providerUserIds);
+		Assert.notEmpty(providerUserIds, "[Assertion failed] - this map must not be empty; it must contain at least one entry");
 		MultiValueMap<String, Connection<?>> connectionsToUsers = new LinkedMultiValueMap<String, Connection<?>>(providerUserIds.size());
 		for (Entry<String, List<String>> providerConnectionEntry : providerUserIds.entrySet()) {
 			String providerId = providerConnectionEntry.getKey();

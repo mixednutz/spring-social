@@ -4,12 +4,12 @@
 	<parent>
 		<groupId>net.mixednutz.social</groupId>
 		<artifactId>spring-social-parent</artifactId>
-		<version>1.1.6.2-SNAPSHOT</version>
+		<version>2.0.0-SNAPSHOT</version>
 	</parent>
 	<artifactId>spring-social-core</artifactId>
 	<name>Spring Social Core (MixedNutz fork)</name>
 
-	<!-- Same dependencies as upstream's 1.1.6.RELEASE pom; versions from Spring Boot -->
+	<!-- Upstream's 1.1.6.RELEASE dependencies, moved to Spring 6 / Jakarta EE; versions from Spring Boot -->
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework</groupId>
@@ -26,13 +26,13 @@
 			<optional>true</optional>
 		</dependency>
 		<dependency>
-			<groupId>org.apache.httpcomponents</groupId>
-			<artifactId>httpclient</artifactId>
+			<groupId>org.apache.httpcomponents.client5</groupId>
+			<artifactId>httpclient5</artifactId>
 			<optional>true</optional>
 		</dependency>
 		<dependency>
-			<groupId>javax.servlet</groupId>
-			<artifactId>javax.servlet-api</artifactId>
+			<groupId>jakarta.servlet</groupId>
+			<artifactId>jakarta.servlet-api</artifactId>
 			<scope>provided</scope>
 		</dependency>
 	</dependencies>

@@ -4,12 +4,13 @@
 	<!--
 		MixedNutz's fork of Spring Social 1.1.6.RELEASE (spring-attic/spring-social,
 		archived), built with Maven. Only spring-social-core and spring-social-web
-		are built; their source is unchanged from the v1.1.6.RELEASE tag. The
+		are built. 2.x runs on Spring 6 / Spring Boot 3 (jakarta.*); 1.1.6.x was
+		the unchanged source for Spring 5. The README lists every change. The
 		Gradle build files are upstream's and aren't used.
 	 -->
 	<groupId>net.mixednutz.social</groupId>
 	<artifactId>spring-social-parent</artifactId>
-	<version>1.1.6.2-SNAPSHOT</version>
+	<version>2.0.0-SNAPSHOT</version>
 	<packaging>pom</packaging>
 
 	<name>Spring Social (MixedNutz fork)</name>
@@ -20,7 +21,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>2.6.14</version>
+		<version>3.5.16</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 
@@ -57,10 +58,8 @@
 		<java.version>17</java.version>
 		<!-- Upstream's tests need old test libraries; not built for now -->
 		<maven.test.skip>true</maven.test.skip>
-		<!-- Versions Spring Boot doesn't manage, as in upstream's gradle.properties -->
-		<javax-inject.version>1</javax-inject.version>
-		<jsp-api.version>2.2.1</jsp-api.version>
-		<thymeleaf2.version>2.1.5.RELEASE</thymeleaf2.version>
+		<!-- Not managed by Spring Boot -->
+		<jakarta-inject.version>2.0.1</jakarta-inject.version>
 	</properties>
 
 	<build>

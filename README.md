@@ -12,13 +12,34 @@ other networks, so this fork keeps it building as MixedNutz's Spring dependencie
 * **Artifacts:** `net.mixednutz.social:spring-social-core` and `spring-social-web`, published
   to GitHub Packages (`https://maven.pkg.github.com/mixednutz/spring-social`). The Java
   packages are unchanged (`org.springframework.social`).
+* **Versions:**
+  * **2.x** runs on Spring 6 / Spring Boot 3 (`jakarta.*`, Apache HttpClient 5).
+  * **1.1.6.x** was the 1.1.6.RELEASE source, built for Spring 5 / Spring Boot 2.
 * **Changes from 1.1.6.RELEASE** (each marked "Modified by MixedNutz" in the source):
-  * `ParameterMap`, `TreeMultiValueMap` and `EmptyMultiValueMap`: added the two `addAll`
-    methods that Spring 5's `MultiValueMap` declares.
-  * `GenericConnectionStatusView`: removed a `catch` for an exception Spring 5's
-    `UriUtils.encodePath` no longer throws.
-  * The Thymeleaf 3 dialect (upstream's separate `spring-social-thymeleaf3` module, which
-    upstream also packaged into `spring-social-web`) isn't included.
+  * Since 1.1.6.1:
+    * `ParameterMap`, `TreeMultiValueMap` and `EmptyMultiValueMap`: added the two `addAll`
+      methods that Spring 5's `MultiValueMap` declares.
+    * `GenericConnectionStatusView`: removed a `catch` for an exception Spring 5's
+      `UriUtils.encodePath` no longer throws.
+    * The Thymeleaf 3 dialect (upstream's separate `spring-social-thymeleaf3` module, which
+      upstream also packaged into `spring-social-web`) isn't included.
+  * Since 2.0.0:
+    * `javax.servlet` and `javax.inject` became `jakarta.servlet` and `jakarta.inject`
+      (`ConnectController`, `ConnectSupport`, `GenericConnectionStatusView`,
+      `ProviderSignInController`, `ReconnectFilter`).
+    * `ClientHttpRequestFactorySelector`: uses Apache HttpClient 5 instead of 4. It no longer
+      turns off "Expect: 100-continue" itself, since HttpClient 5 has it off by default.
+    * `SigningSupport` and `PreemptiveBasicAuthClientHttpRequestInterceptor`: use
+      `java.util.Base64` instead of Spring Security's `codec.Base64`, which Spring Security 6
+      removed. The output is identical.
+    * `BufferingClientHttpResponse`: `getStatusCode()` returns `HttpStatusCode`, and the
+      deprecated `getRawStatusCode()` is no longer overridden.
+    * `InMemoryConnectionRepository`: `Assert.notEmpty` gets its message passed in, since
+      Spring 6 removed the one-argument form.
+    * `JdbcConnectionRepository`: `queryForObject` with varargs instead of the deprecated
+      `Object[]` form.
+    * The JSP tag library (`spring-social.tld` and its tag classes) and the Thymeleaf 2
+      dialect were removed.
 
 Spring Social is licensed under the Apache License, Version 2.0 (see `LICENSE` and `NOTICE`).
 
